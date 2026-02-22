@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Currículo | Técnico em TI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">Portfólio<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero" class="section">
+        <div class="hero-content fade-in">
+            <img src="./img/foto.png" alt="Foto de Perfil" class="profile-pic">
+            <h1>Edson Barbarini</h1>
+            <p class="subtitle">Técnico em TI | Jovem Aprendiz</p>
+            <div class="hero-buttons">
+                <a href="#sobre" class="btn btn-primary">Conheça meu perfil</a>
+                <a href="#experiencia" class="btn btn-secondary">Ver experiência</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="sobre" class="section">
+        <div class="container fade-in">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="card">
+                <p>Olá! Sou estudante do <strong>3º ano do Ensino Médio</strong> integrado ao curso <strong>Técnico em Tecnologia da Informação</strong> no Colégio Raphael Di Santo. Sou um jovem apaixonado por tecnologia, com grande vontade de aprender e evoluir na área de desenvolvimento e suporte.</p>
+                <p>Atualmente, estou desenvolvendo minhas habilidades técnicas e comportamentais atuando no mundo corporativo, buscando sempre entregar resultados com responsabilidade e organização.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="formacao" class="section">
+        <div class="container fade-in">
+            <h2 class="section-title">Formação Acadêmica</h2>
+            <div class="grid-2">
+                <div class="card hover-effect">
+                    <div class="card-icon">🎓</div>
+                    <h3>Ensino Médio Técnico em TI</h3>
+                    <p class="institution">Colégio Raphael Di Santo</p>
+                    <p class="period">Cursando (3º ano)</p>
+                </div>
+                <div class="card hover-effect">
+                    <div class="card-icon">🗣️</div>
+                    <h3>Inglês (Básico/Em curso)</h3>
+                    <p class="institution">The TOWER Idiomas</p>
+                    <p class="period">Em andamento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="experiencia" class="section">
+    <div class="container fade-in">
+        <h2 class="section-title">Experiência Profissional</h2>
+        <div class="timeline">
+            <div class="card hover-effect timeline-item">
+                <div class="job-header">
+                    <h3>Jovem Aprendiz</h3>
+                    <span class="badge-company">Azul Linhas Aéreas</span>
+                </div>
+                <p class="location">📍 Viracopos (Hangar)</p>
+                <p class="department"><strong>Setor:</strong> SESMT – Segurança do Trabalho</p>
+                <p class="description">Atuação no suporte às rotinas do setor de Segurança do Trabalho, auxiliando na organização de documentos, planilhas e processos internos no Hangar da Azul em Viracopos.</p>
+                
+                <div class="carousel-container">
+                    <div class="carousel-slide">
+                        <img src="./img/azul-1.jpg" alt="Foto 1" class="carousel-item">
+                        <img src="./img/content.png" alt="Foto 2" class="carousel-item active">
+                        <img src="./img/WhatsApp Image 2026-02-22 at 17.03.11.jpeg" alt="Foto 3" class="carousel-item">
+                    </div>
+    
+                    <button id="prevBtn" class="carousel-btn">&#10094;</button>
+                    <button id="nextBtn" class="carousel-btn">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="habilidades" class="section">
+        <div class="container fade-in">
+            <h2 class="section-title">Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">HTML5</div>
+                <div class="skill-tag">CSS3</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Java</div>
+                <div class="skill-tag">SQL</div>
+                <div class="skill-tag">Cisco Packet Tracer</div>
+                <div class="skill-tag">Inglês Básico</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 [Seu Nome]. Todos os direitos reservados.</p>
+            <p>Desenvolvido com dedicação e código limpo.</p>
+        </div>
+    </footer>
+
+    <script>
+    // --- 1. ANIMAÇÃO DE ENTRADA (FADE-IN) ---
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+
+    // --- 2. NOVO CARROSSEL (ESTILO DESTAQUE CENTRAL) ---
+    const items = document.querySelectorAll('.carousel-item');
+    const nextBtn = document.querySelector('#nextBtn');
+    const prevBtn = document.querySelector('#prevBtn');
+    const slide = document.querySelector('.carousel-slide');
+
+    let currentIndex = 1; // Começa na segunda imagem (índice 1) para o destaque central
+
+    function updateCarousel() {
+        items.forEach((item, index) => {
+            // Remove a classe de destaque de todas as imagens
+            item.classList.remove('active');
+            
+            // Adiciona a classe apenas na imagem do meio (atual)
+            if (index === currentIndex) {
+                item.classList.add('active');
+            }
+        });
+
+        // Lógica de cálculo para manter a imagem 'active' sempre no meio da tela
+        // O valor -50% ajuda a centralizar baseado na largura do container
+        const percentage = -currentIndex * (100 / items.length);
+        // slide.style.transform = `translateX(${percentage}%)`; // Ative esta linha se tiver muitas fotos
+        
+        // Para 3 fotos, este ajuste manual costuma ficar mais preciso:
+        const offset = (currentIndex - 1) * -60; 
+        slide.style.transform = `translateX(${offset}%)`;
+    }
+
+    // Evento para o botão Próximo
+    nextBtn.addEventListener('click', () => {
+        if (currentIndex < items.length - 1) {
+            currentIndex++;
+            updateCarousel();
+        } else {
+            // Opcional: Volta para o início se quiser carrossel infinito
+            currentIndex = 0;
+            updateCarousel();
+        }
+    });
+
+    // Evento para o botão Anterior
+    prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateCarousel();
+        } else {
+            // Opcional: Vai para o fim se quiser carrossel infinito
+            currentIndex = items.length - 1;
+            updateCarousel();
+        }
+    });
+
+    // Inicializa o carrossel na posição correta ao carregar a página
+    window.onload = updateCarousel;
+</script>
+</body>
+</html>
